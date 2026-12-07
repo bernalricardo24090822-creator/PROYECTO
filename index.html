@@ -1,39 +1,287 @@
-<html>
+<!DOCTYPE html>
+<html lang="es">
 <head>
-<title>
-Pagina principal
-</title>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Página Principal — Aplicaciones Web en un Sistema de Información</title>
+  <style>
+    :root {
+      --bg-page: #f4f6fb;
+      --bg-card: #ffffff;
+      --primary: #1e3a8a;
+      --primary-light: #eff6ff;
+      --accent: #0f766e;
+      --text-main: #1f2937;
+      --text-muted: #6b7280;
+      --border: #e5e7eb;
+      --shadow: 0 10px 25px rgba(15, 23, 42, 0.06);
+      --radius: 16px;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: "Segoe UI", system-ui, -apple-system, BlinkMacSystemFont, Roboto, sans-serif;
+      background: linear-gradient(180deg, #e0e7ff 0%, var(--bg-page) 280px);
+      color: var(--text-main);
+      line-height: 1.6;
+      padding: 32px 16px 64px;
+    }
+
+    .container {
+      max-width: 980px;
+      margin: 0 auto;
+    }
+
+    /* Encabezado / Hero */
+    .hero {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 28px 32px;
+      box-shadow: var(--shadow);
+      display: flex;
+      align-items: center;
+      gap: 24px;
+      margin-bottom: 28px;
+    }
+
+    .logo-box {
+      flex-shrink: 0;
+      width: 96px;
+      height: 96px;
+      border-radius: 14px;
+      background: var(--primary-light);
+      border: 1px solid #bfdbfe;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+      padding: 8px;
+    }
+
+    .logo-box img {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+    }
+
+    .badge {
+      display: inline-block;
+      background: var(--primary-light);
+      color: var(--primary);
+      font-weight: 700;
+      font-size: 0.78rem;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      padding: 5px 12px;
+      border-radius: 999px;
+      margin-bottom: 10px;
+    }
+
+    .hero h1 {
+      font-size: clamp(1.6rem, 3vw, 2.25rem);
+      color: #0f172a;
+      line-height: 1.2;
+      margin-bottom: 6px;
+    }
+
+    .hero .submodulo {
+      font-size: 1.02rem;
+      font-weight: 600;
+      color: var(--accent);
+    }
+
+    /* Grid principal */
+    .grid {
+      display: grid;
+      grid-template-columns: 1fr 1.35fr;
+      gap: 24px;
+      align-items: start;
+    }
+
+    .card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 26px;
+      box-shadow: var(--shadow);
+    }
+
+    .card-title {
+      font-size: 1.15rem;
+      font-weight: 700;
+      color: #0f172a;
+      margin-bottom: 16px;
+      padding-bottom: 10px;
+      border-bottom: 2px solid var(--primary-light);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    /* Lista de integrantes */
+    .team-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .team-list li {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 10px 14px;
+      background: #f8fafc;
+      border: 1px solid #e2e8f0;
+      border-radius: 10px;
+      font-weight: 500;
+      transition: transform 0.18s ease, border-color 0.18s ease;
+    }
+
+    .team-list li:hover {
+      transform: translateX(4px);
+      border-color: #93c5fd;
+    }
+
+    .avatar {
+      width: 32px;
+      height: 32px;
+      border-radius: 50%;
+      background: var(--primary);
+      color: #fff;
+      font-size: 0.85rem;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    /* Enlaces de navegación */
+    .nav-group-label {
+      font-size: 0.8rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--text-muted);
+      margin: 14px 0 10px;
+    }
+
+    .nav-group-label:first-of-type {
+      margin-top: 0;
+    }
+
+    .nav-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+      gap: 12px;
+    }
+
+    .nav-link {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      text-decoration: none;
+      color: var(--text-main);
+      background: #f9fafb;
+      border: 1px solid var(--border);
+      padding: 13px 15px;
+      border-radius: 12px;
+      font-weight: 600;
+      font-size: 0.94rem;
+      transition: all 0.2s ease;
+    }
+
+    .nav-link:hover {
+      background: var(--primary);
+      color: #ffffff;
+      border-color: var(--primary);
+      transform: translateY(-2px);
+      box-shadow: 0 8px 16px rgba(30, 58, 138, 0.18);
+    }
+
+    .nav-link span.arrow {
+      font-size: 1rem;
+      opacity: 0.75;
+      transition: transform 0.2s ease;
+    }
+
+    .nav-link:hover span.arrow {
+      transform: translateX(3px);
+      opacity: 1;
+    }
+
+    /* Responsive */
+    @media (max-width: 780px) {
+      .grid {
+        grid-template-columns: 1fr;
+      }
+
+      .hero {
+        flex-direction: column;
+        text-align: center;
+        padding: 24px 20px;
+      }
+    }
+  </style>
 </head>
 <body>
-<h1 align=rigth>
-<img src="IMG/imagen1.png" width=300 height=300><p align=center>PAGINA PRINCIPAL
-</H1>
-<ul>
-<P align=center>
-INTEGRANTES
-<li align=center>Hernnadez Alvarado Emilio
-<li align=center>Reyes Torres Asiel Isai
-<li align=center>Bernal Perez Ricardo Haziel
-<li align=center>Paredes Moreno Fernando
-<li align=center>Ramirez Benavides Daniel
-</ul>
-  <h2>SUBMODULO: APLICACIONES WEB EN UN SISTEMA DE INFORMACION</h2>
-<a href="introduccion.html">Ir a la introduccion</a>
-<br>
-<a href="ira.html">Ir a la emocion de ira</a>
-<br>
-<a href="euforia.html">Ir a la emocion de euforia</a>
-<br>
-<a href="indiferencia.html">Ir a la emocion de indiferencia</a>
-<br>
-<a href="asco.html">Ir a la emocion de asco</a>
-<br>
-<a href="conclusion.html">Ir a la conclusion</a>
-<br>
-<a href="biblio.html">Ir a la citas bibliograficas</a>
-<br>
-<a href="formulario.html">Ir al formulario</a>
-<br>
-<a href="opinion.html">Ir a las opiniones</a>
+  <main class="container">
+    <!-- Encabezado principal -->
+    <header class="hero">
+      <div class="logo-box">
+        <!-- Reemplaza "logo-cetis54.png" por la ruta real de tu imagen -->
+        <img src="logo-cetis54.png" alt="Logo SEP CETIS 54" />
+      </div>
+      <div>
+        <span class="badge">CETIS 54 • Proyecto Escolar</span>
+        <h1>Página Principal</h1>
+        <p class="submodulo">Submódulo: Aplicaciones Web en un Sistema de Información</p>
+      </div>
+    </header>
+
+    <!-- Contenido dividido en Integrantes y Secciones -->
+    <section class="grid">
+      <!-- Tarjeta de integrantes -->
+      <article class="card">
+        <h2 class="card-title">👥 Integrantes</h2>
+        <ul class="team-list">
+          <li><span class="avatar">HA</span> Hernández Alvarado Emilio</li>
+          <li><span class="avatar">RT</span> Reyes Torres Asiel Isai</li>
+          <li><span class="avatar">BP</span> Bernal Pérez Ricardo Haziel</li>
+          <li><span class="avatar">PM</span> Paredes Moreno Fernando</li>
+          <li><span class="avatar">RB</span> Ramírez Benavides Daniel</li>
+        </ul>
+      </article>
+
+      <!-- Tarjeta de navegación -->
+      <article class="card">
+        <h2 class="card-title">🧭 Explorar Secciones</h2>
+
+        <p class="nav-group-label">Inicio y Emociones</p>
+        <div class="nav-grid">
+          <a class="nav-link" href="https://bernalricardo24090822-creator.github.io/PROYECTO/introduccion.html">Introducción <span class="arrow">→</span></a>
+          <a class="nav-link" href="https://bernalricardo24090822-creator.github.io/PROYECTO/ira.html">Emoción de Ira <span class="arrow">→</span></a>
+          <a class="nav-link" href="https://bernalricardo24090822-creator.github.io/PROYECTO/euforia.html">Emoción de Euforia <span class="arrow">→</span></a>
+          <a class="nav-link" href="https://bernalricardo24090822-creator.github.io/PROYECTO/indiferencia.html">Emoción de Indiferencia <span class="arrow">→</span></a>
+          <a class="nav-link" href="https://bernalricardo24090822-creator.github.io/PROYECTO/asco.html">Emoción de Asco <span class="arrow">→</span></a>
+        </div>
+
+        <p class="nav-group-label">Cierre, Referencias y Participación</p>
+        <div class="nav-grid">
+          <a class="nav-link" href="https://bernalricardo24090822-creator.github.io/PROYECTO/conclusion.html">Conclusión <span class="arrow">→</span></a>
+          <a class="nav-link" href="https://bernalricardo24090822-creator.github.io/PROYECTO/biblio.html">Citas Bibliográficas <span class="arrow">→</span></a>
+          <a class="nav-link" href="https://bernalricardo24090822-creator.github.io/PROYECTO/formulario.html">Formulario <span class="arrow">→</span></a>
+          <a class="nav-link" href="https://bernalricardo24090822-creator.github.io/PROYECTO/opinion.html">Opiniones <span class="arrow">→</span></a>
+        </div>
+      </article>
+    </section>
+  </main>
 </body>
 </html>
