@@ -1,9 +1,12 @@
- {
+/* 1. Configuración general a pantalla completa */
+* {
   box-sizing: border-box;
 }
+
 html {
   scroll-behavior: smooth;
 }
+
 body {
   font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
   background-color: #f8fafc;
@@ -12,18 +15,22 @@ body {
   margin: 0;
   padding: 0;
 }
+
+/* 2. Barra de navegación superior */
 nav {
   background-color: #0f172a;
   width: 100%;
   padding: 16px 6%;
   display: flex;
   justify-content: center;
+  flex-wrap: wrap;
   gap: 30px;
   position: sticky;
   top: 0;
   z-index: 100;
   border-bottom: 3px solid #1e3a8a;
 }
+
 nav a {
   color: #f8fafc;
   border-bottom: none;
@@ -32,18 +39,24 @@ nav a {
   letter-spacing: 0.5px;
   padding: 6px 12px;
   border-radius: 6px;
+  text-decoration: none;
   transition: background-color 0.2s, color 0.2s;
 }
+
 nav a:hover {
   background-color: #1e3a8a;
   color: #ffffff;
   opacity: 1;
 }
+
+/* 3. Contenedor general de las páginas */
 .contenedor, main {
   width: 100%;
   min-height: 100vh;
   padding: 40px 6%;
 }
+
+/* 4. Títulos elegantes */
 h1 {
   font-family: Georgia, "Times New Roman", serif;
   font-weight: normal;
@@ -66,6 +79,8 @@ h2 {
   padding-bottom: 8px;
   border-bottom: 1px solid #cbd5e1;
 }
+
+/* 5. Párrafos con línea lateral azul */
 p {
   font-size: 16.5px;
   color: #334155;
@@ -74,6 +89,13 @@ p {
   margin: 20px 0;
   background-color: #eff6ff;
 }
+
+.intro-formulario {
+  max-width: 680px;
+  margin: 20px auto;
+  background-color: transparent;
+}
+
 p[align="right"] {
   border-left: none;
   background-color: transparent;
@@ -96,7 +118,7 @@ li b, li strong {
   color: #0f172a;
 }
 
-
+/* 7. Enlaces dentro del texto */
 a {
   color: #1d4ed8;
   text-decoration: none;
@@ -106,9 +128,12 @@ a {
   font-weight: 600;
   transition: opacity 0.2s;
 }
+
 a:hover {
   opacity: 0.7;
 }
+
+/* 8. Imágenes centradas */
 img {
   display: block;
   margin: 35px auto;
@@ -119,12 +144,15 @@ img {
   background-color: #ffffff;
   border: 1px solid #e2e8f0;
 }
+
+/* 9. Tablas a ancho completo */
 table {
   width: 100%;
   border-collapse: collapse;
   margin: 25px 0;
   font-size: 15.5px;
 }
+
 th {
   font-family: Georgia, "Times New Roman", serif;
   font-weight: normal;
@@ -134,24 +162,138 @@ th {
   padding: 14px 12px;
   font-size: 17px;
 }
+
 td {
   padding: 16px 12px;
   border-bottom: 1px solid #e2e8f0;
   vertical-align: top;
 }
+
 tr:hover td {
   background-color: #eff6ff;
 }
+
+/* 10. Pasos o bloques destacados */
 .paso, article {
   border-left: 3px solid #0f172a;
   background-color: #eff6ff;
   padding: 14px 20px;
   margin-bottom: 14px;
 }
+
 .paso b, article h3 {
   font-family: Georgia, "Times New Roman", serif;
   font-size: 18px;
   color: #1e3a8a;
   display: block;
-  margin-bottom: 4px; 
+  margin-bottom: 4px;
+}
+
+/* 11. Formulario centrado con línea lateral por pregunta y opciones limpias */
+form {
+  max-width: 680px;
+  margin: 35px auto;
+  background-color: #ffffff;
+  padding: 35px 40px;
+  border: 1px solid #e2e8f0;
+  border-radius: 8px;
+}
+
+form h2:first-child {
+  margin-top: 0;
+}
+
+.grupo {
+  border-left: 3px solid #1e3a8a;
+  padding: 8px 0 8px 20px;
+  margin-bottom: 26px;
+}
+
+.grupo > label {
+  display: block;
+  font-weight: 600;
+  color: #0f172a;
+  margin-bottom: 12px;
+  font-size: 16px;
+}
+
+input[type="text"],
+input[type="email"],
+input[type="number"],
+select,
+textarea {
+  width: 100%;
+  padding: 11px 14px;
+  border: 1px solid #cbd5e1;
+  border-radius: 6px;
+  background-color: #f8fafc;
+  font-size: 15px;
+  font-family: inherit;
+  color: #1e293b;
+}
+
+input:focus, select:focus, textarea:focus {
+  outline: none;
+  border-color: #1e3a8a;
+  background-color: #ffffff;
+}
+
+/* Opciones limpias sin bordes ni recuadros */
+.grid-opciones {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.opcion-limpia {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 2px 0;
+  border: none;
+  background: none;
+  cursor: pointer;
+  font-weight: normal;
+  font-size: 15.5px;
+  color: #334155;
+}
+
+.opcion-limpia input {
+  width: auto;
+  margin: 0;
+  cursor: pointer;
+}
+
+input[type="range"] {
+  width: 100%;
+  cursor: pointer;
+}
+
+form button {
+  width: 100%;
+  padding: 14px;
+  background-color: #0f172a;
+  color: #ffffff;
+  border: none;
+  border-radius: 6px;
+  font-size: 16px;
+  font-weight: 600;
+  cursor: pointer;
+  margin-top: 10px;
+  transition: background-color 0.2s;
+}
+
+form button:hover {
+  background-color: #1e3a8a;
+}
+
+#mensaje-estado {
+  max-width: 680px;
+  margin: 20px auto;
+  display: none;
+  padding: 14px 20px;
+  border-left: 4px solid #1e3a8a;
+  background-color: #eff6ff;
+  color: #0f172a;
+  font-weight: bold;
 }
