@@ -1,104 +1,163 @@
-<html>
+<!DOCTYPE html>
+<html lang="es">
 <head>
-<title>Formulario de Emociones</title>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Formulario de Emociones</title>
+ <link rel="stylesheet" href="estilos.css">
 </head>
-<body bgcolor="lightyellow" text="black">
-
-<marquee bgcolor="orange">
-<font face="Arial" size="4" color="white"><b>FORMULARIO DE OPINION SOBRE LAS EMOCIONES</b></font>
-</marquee>
-
-<center>
-<font face="Georgia" size="6" color="darkred"><b>Cuentanos tu experiencia</b></font>
-</center>
-
-<hr color="red" size="3">
-
-<form action="https://formspree.io/f/xnpvawrw" method="POST">
-
-<font face="Arial" size="3">
-
-<p>
-<b>Nombre:</b> <input type="text" name="nombre" size="30">
-</p>
-
-<p>
-<b>Apellidos:</b> <input type="text" name="apellidos" size="30">
-</p>
-
-<p>
-<b>Edad:</b> <input type="text" name="edad" size="5">
-</p>
-
-<p>
-<b>Correo:</b> <input type="text" name="email" size="30">
-</p>
-
-<hr color="orange">
-
-<p>
-<b>¿Con cual tema te sentiste mas identificado?</b><br>
-<select name="tema">
-<option value="Euforia">La Euforia</option>
-<option value="Enojo">El Enojo</option>
-<option value="Asco">El Asco</option>
-<option value="Indiferencia">La Indiferencia</option>
-<option value="Tema 5">Tema 5</option>
-<option value="Tema 6">Tema 6</option>
-<option value="Tema 7">Tema 7</option>
-<option value="Tema 8">Tema 8</option>
-</select>
-</p>
-
-<p>
-<b>¿Te ayudo la informacion de las paginas?</b><br>
-<input type="radio" name="ayudo" value="Si, me ayudo mucho"> Si, me ayudo mucho<br>
-<input type="radio" name="ayudo" value="Mas o menos"> Mas o menos<br>
-<input type="radio" name="ayudo" value="No me ayudo"> No me ayudo
-</p>
-
-<hr color="orange">
-
-<p>
-<b>¿Que sientes en momentos de apuros?</b><br>
-<textarea name="apuros" rows="3" cols="40"></textarea>
-</p>
-
-<p>
-<b>¿Que sientes cuando estas euforico?</b><br>
-<textarea name="euforico" rows="3" cols="40"></textarea>
-</p>
-
-<p>
-<b>¿Que sientes cuando estas enojado?</b><br>
-<textarea name="enojado" rows="3" cols="40"></textarea>
-</p>
-
-<p>
-<b>¿Que sientes cuando estas asqueado?</b><br>
-<textarea name="asqueado" rows="3" cols="40"></textarea>
-</p>
-
-<p>
-<b>¿Que sientes cuando tienes indiferencia?</b><br>
-<textarea name="indiferencia" rows="3" cols="40"></textarea>
-</p>
-
-<p>
-<input type="submit" value="Enviar">
-<input type="reset" value="Borrar">
-</p>
-
-</font>
-
-</form>
-
-<hr color="red" size="3">
-
-<center>
-<a href="index.html">Regresar al inicio</a>
-  <a href="opiniones.html">Ir a opiniones</a>
-</center>
-
+<body>
+  <nav>
+  <a href="index.html">Inicio</a>
+    <a href="introduccion.html">Introducci&oacute;n</a>
+  <a href="ira.html">La Ira</a>
+  <a href="euforia.html">La Euforia</a>
+  <a href="indiferencia.html">La Indiferencia</a>
+    <a href="conclusion.html">Conclusi&oacute;n</a>
+     <a href="biblio.html">Citas Bibliogr&aacute;ficas</a>
+     <a href="formulario.html">Formulario de las Emociones</a>
+     <a href="opiniones.html">opiniones</a>
+</nav>
+  <h2>¿Cómo vives estas emociones?</h2>
+  <p class="intro">Completa todos los campos para poder enviar tu respuesta.</p>
+  <form id="formulario" novalidate>
+    <div class="grupo">
+      <label class="titulo-campo" for="nombre">Nombre completo *</label>
+      <input type="text" id="nombre" name="nombre" placeholder="Ej. Valeria Gómez" required />
+      <div class="error" id="errorNombre"></div>
+    </div>
+    <div class="grupo">
+      <label class="titulo-campo" for="edad">Edad *</label>
+      <input type="number" id="edad" name="edad" min="1" max="120" placeholder="Ej. 22" required />
+      <div class="error" id="errorEdad"></div>
+    </div>
+    <div class="grupo">
+      <label class="titulo-campo" for="correo">Correo electrónico *</label>
+      <input type="email" id="correo" name="correo" placeholder="correo@ejemplo.com" required />
+      <div class="error" id="errorCorreo"></div>
+    </div>
+    <div class="grupo">
+      <span class="titulo-campo">¿Cuál de estas emociones sientes con más frecuencia últimamente? *</span>
+      <div class="botones">
+        <button type="button" class="btn-emocion" data-emocion="Ira">Ira</button>
+        <button type="button" class="btn-emocion" data-emocion="Indiferencia">Indiferencia</button>
+        <button type="button" class="btn-emocion" data-emocion="Euforia">Euforia</button>
+        <button type="button" class="btn-emocion" data-emocion="Asco">Asco</button>
+      </div>
+      <input type="hidden" id="emocionFrecuente" required />
+      <div class="error" id="errorEmocion"></div>
+    </div>
+    <div class="grupo">
+      <label class="titulo-campo" for="sensacionIra">¿Cómo se siente en tu cuerpo o mente la ira? *</label>
+      <textarea id="sensacionIra" rows="3" placeholder="Describe qué notas cuando sientes ira..." required></textarea>
+      <div class="error" id="errorIra"></div>
+    </div>
+    <div class="grupo">
+      <label class="titulo-campo" for="sensacionIndiferencia">¿Cómo experimentas la indiferencia? *</label>
+      <textarea id="sensacionIndiferencia" rows="3" placeholder="¿Qué pasa o cómo te comportas cuando algo te es indiferente?..." required></textarea>
+      <div class="error" id="errorIndiferencia"></div>
+    </div>
+    <div class="grupo">
+      <label class="titulo-campo" for="sensacionEuforia">¿Qué sientes o cómo actúas cuando estás en euforia? *</label>
+      <textarea id="sensacionEuforia" rows="3" placeholder="Describe tu energía, pensamientos o ganas de hacer cosas..." required></textarea>
+      <div class="error" id="errorEuforia"></div>
+    </div>
+    <div class="grupo">
+      <label class="titulo-campo" for="sensacionAsco">¿Qué provoca el asco y cómo se manifiesta en ti? *</label>
+      <textarea id="sensacionAsco" rows="3" placeholder="Puede ser algo físico, moral o de actitud..." required></textarea>
+      <div class="error" id="errorAsco"></div>
+    </div>
+    <button type="submit" class="btn-enviar">Enviar formulario</button>
+    <div class="exito" id="exito"></div>
+  </form>
+  <script>
+    const botones = document.querySelectorAll(".btn-emocion");
+    const emocionInput = document.getElementById("emocionFrecuente");
+    const formulario = document.getElementById("formulario");
+    const campos = {
+      nombre: {
+        el: document.getElementById("nombre"),
+        err: document.getElementById("errorNombre"),
+        msg: "Ingresa tu nombre."
+      },
+      edad: {
+        el: document.getElementById("edad"),
+        err: document.getElementById("errorEdad"),
+        msg: "Ingresa una edad válida (entre 1 y 120)."
+      },
+      correo: {
+        el: document.getElementById("correo"),
+        err: document.getElementById("errorCorreo"),
+        msg: "Ingresa un correo electrónico válido."
+      },
+      ira: {
+        el: document.getElementById("sensacionIra"),
+        err: document.getElementById("errorIra"),
+        msg: "Cuéntanos cómo sientes la ira."
+      },
+      indiferencia: {
+        el: document.getElementById("sensacionIndiferencia"),
+        err: document.getElementById("errorIndiferencia"),
+        msg: "Cuéntanos cómo sientes la indiferencia."
+      },
+      euforia: {
+        el: document.getElementById("sensacionEuforia"),
+        err: document.getElementById("errorEuforia"),
+        msg: "Cuéntanos cómo sientes la euforia."
+      },
+      asco: {
+        el: document.getElementById("sensacionAsco"),
+        err: document.getElementById("errorAsco"),
+        msg: "Cuéntanos cómo sientes el asco."
+      }
+    };
+    const errorEmocion = document.getElementById("errorEmocion");
+    const exito = document.getElementById("exito");
+    botones.forEach((boton) => {
+      boton.addEventListener("click", () => {
+        botones.forEach((b) => b.classList.remove("activa"));
+        boton.classList.add("activa");
+        emocionInput.value = boton.dataset.emocion;
+        errorEmocion.textContent = "";
+      });
+    });
+    formulario.addEventListener("submit", (e) => {
+      e.preventDefault();
+      exito.textContent = "";
+      errorEmocion.textContent = "";
+      Object.values(campos).forEach((c) => (c.err.textContent = ""));
+      let valido = true;
+      if (!campos.nombre.el.value.trim()) {
+        campos.nombre.err.textContent = campos.nombre.msg;
+        valido = false;
+      }
+      const edadNum = Number(campos.edad.el.value);
+      if (!campos.edad.el.value.trim() || Number.isNaN(edadNum) || edadNum < 1 || edadNum > 120) {
+        campos.edad.err.textContent = campos.edad.msg;
+        valido = false;
+      }
+      const correoVal = campos.correo.el.value.trim();
+      const correoOk = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(correoVal);
+      if (!correoVal || !correoOk) {
+        campos.correo.err.textContent = campos.correo.msg;
+        valido = false;
+      }
+      if (!emocionInput.value) {
+        errorEmocion.textContent = "Selecciona la emoción más frecuente.";
+        valido = false;
+      }
+      ["ira", "indiferencia", "euforia", "asco"].forEach((clave) => {
+        if (!campos[clave].el.value.trim()) {
+          campos[clave].err.textContent = campos[clave].msg;
+          valido = false;
+        }
+      });
+      if (!valido) return;
+      exito.textContent = `Gracias, ${campos.nombre.el.value.trim()}. Tu formulario se envió correctamente.`;
+      formulario.reset();
+      emocionInput.value = "";
+      botones.forEach((b) => b.classList.remove("activa"));
+    });
+  </script>
 </body>
 </html>
