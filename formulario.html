@@ -5,10 +5,62 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Cuestionario y Registro de Emociones</title>
   <link rel="stylesheet" href="estilos.css">
-</head>
-<body>
+  <style>
+    /* Posiciona el recuadro flotante relativo al grupo del correo */
+    .grupo-correo {
+      position: relative;
+    }
 
-  <!-- Barra de navegación superior -->
+    /* Diseño idéntico al globo de advertencia del navegador */
+    .globo-error {
+      display: none;
+      align-items: center;
+      gap: 10px;
+      position: absolute;
+      top: 100%;
+      left: 0;
+      margin-top: 6px;
+      background-color: #ffffff;
+      color: #222222;
+      border: 1px solid #b5b5b5;
+      border-radius: 4px;
+      padding: 8px 12px;
+      font-family: system-ui, -apple-system, sans-serif;
+      font-size: 13.5px;
+      box-shadow: 0 3px 8px rgba(0, 0, 0, 0.22);
+      z-index: 1000;
+    }
+
+    /* Flechita superior del globo */
+    .globo-error::before {
+      content: "";
+      position: absolute;
+      top: -6px;
+      left: 18px;
+      width: 10px;
+      height: 10px;
+      background-color: #ffffff;
+      border-top: 1px solid #b5b5b5;
+      border-left: 1px solid #b5b5b5;
+      transform: rotate(45deg);
+    }
+
+    /* Cuadro naranja con signo de exclamación blanco */
+    .icono-alerta {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 20px;
+      height: 20px;
+      background-color: #e65100;
+      color: #ffffff;
+      font-weight: bold;
+      font-size: 14px;
+      border-radius: 3px;
+      flex-shrink: 0;
+    }
+  </style>
+</head>
   <nav>
     <a href="index.html">Inicio</a>
     <a href="introduccion.html">Introducci&oacute;n</a>
@@ -26,7 +78,7 @@
     <h1>Cuestionario y Registro de Emociones</h1>
     <p class="intro-formulario">Responde las siguientes preguntas sobre cómo experimentas la ira, la euforia, la indiferencia y el asco en tu día a día.</p>
 
-    <form id="formEmociones" action="https://formspree.io/f/xnpvawrw" method="POST">
+    <form id="formEmociones" action="https://formspree.io/f/xnpvawrw" method="POST" novalidate>
       
       <h2>1. Datos del participante</h2>
 
@@ -35,9 +87,15 @@
         <input type="text" id="nombre" name="nombre" placeholder="Escribe tu nombre" required>
       </div>
 
-      <div class="grupo">
+      <div class="grupo grupo-correo">
         <label for="correo">Correo electrónico:</label>
         <input type="text" id="correo" name="email" placeholder="usuario@dominio.com">
+        
+        <!-- Recuadro flotante visual -->
+        <div id="globoCorreo" class="globo-error">
+          <span class="icono-alerta">!</span>
+          <span id="textoGloboCorreo">Ingresa un correo electrónico válido con @.</span>
+        </div>
       </div>
 
       <div class="grupo">
@@ -102,28 +160,38 @@
     </form>
   </div>
 
-  <!-- Validación del correo con recuadro flotante nativo -->
   <script>
-    const inputCorreo = document.getElementById("correo");
     const form = document.getElementById("formEmociones");
+    const inputCorreo = document.getElementById("correo");
+    const globoCorreo = document.getElementById("globoCorreo");
+    const textoGlobo = document.getElementById("textoGloboCorreo");
 
-    // Limpia el aviso en cuanto escribes
+    // Oculta el globo en cuanto el usuario empieza a corregir el correo
     inputCorreo.addEventListener("input", function () {
-      inputCorreo.setCustomValidity("");
+      globoCorreo.style.display = "none";
     });
 
     form.addEventListener("submit", function (event) {
       const correo = inputCorreo.value.trim();
-      // Exige texto + @ + texto + punto + dominio (ej. usuario@dominio.com)
       const formatoValido = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(correo);
 
+      // 1. Primero valida el correo y muestra el recuadro flotante si falla
       if (!formatoValido) {
-        event.preventDefault(); // Detiene el envío
-        inputCorreo.setCustomValidity("Ingresa un correo válido (debe incluir @ y un dominio, ej. usuario@gmail.com).");
-        inputCorreo.reportValidity(); // Fuerza el recuadro flotante en el correo
+        event.preventDefault();
+        textoGlobo.textContent = correo === ""
+          ? "Por favor, escribe tu correo electrónico."
+          : "Ingresa un correo válido (debe incluir @ y un dominio).";
+        globoCorreo.style.display = "flex";
+        inputCorreo.focus();
+        return;
+      }
+
+      // 2. Si el correo está bien, verifica que el resto de campos obligatorios estén llenos
+      if (!form.checkValidity()) {
+        event.preventDefault();
+        form.reportValidity();
       }
     });
   </script>
-
 </body>
 </html>
