@@ -9,26 +9,25 @@
 <body>
 
   <!-- Barra de navegación superior -->
- <nav>
-  <a href="index.html">Inicio</a>
-  <a href="introduccion.html">La Introduccion</a>
- <a href="ira.html">La Ira</a>
-  <a href="asco.html">El Asco</a>
-  <a href="euforia.html">La Euforia</a>
-  <a href="indiferencia.html">La Indiferencia</a>
- <a href="conclusion.html">La Conclusion</a>
-    <a href="biblio.html">Citas Bibliograficas</a>
+  <nav>
+    <a href="index.html">Inicio</a>
+    <a href="introduccion.html">Introducci&oacute;n</a>
+    <a href="ira.html">La Ira</a>
+    <a href="asco.html">El Asco</a>
+    <a href="euforia.html">La Euforia</a>
+    <a href="indiferencia.html">La Indiferencia</a>
+    <a href="conclusion.html">Conclusi&oacute;n</a>
+    <a href="biblio.html">Citas Bibliogr&aacute;ficas</a>
     <a href="formulario.html">Formulario</a>
     <a href="opinion.html">Opiniones</a>
-</nav>
+  </nav>
 
   <!-- Contenedor principal -->
   <div class="contenedor">
     <h1>Cuestionario y Registro de Emociones</h1>
     <p class="intro-formulario">Responde las siguientes preguntas sobre cómo experimentas la ira, la euforia, la indiferencia y el asco en tu día a día.</p>
 
-    <!-- REEMPLAZA "TU_CODIGO_AQUI" CON EL CÓDIGO DE TU FORMULARIO EN FORMSPREE -->
-    <form id="formEmociones" action="https://formspree.io/f/xnpvawrw" method="POST" onsubmit="return validarCorreo()">
+    <form id="formEmociones" action="https://formspree.io/f/xnpvawrw" method="POST">
       
       <h2>1. Datos del participante</h2>
 
@@ -102,26 +101,41 @@
 
       <button type="submit">Enviar Formulario</button>
     </form>
-
-    <div id="mensaje-estado"></div>
   </div>
 
-  <!-- Validación del correo con @ antes de enviar a Formspree -->
+  <!-- Validación con globo nativo del navegador -->
   <script>
-    function validarCorreo() {
-      const correo = document.getElementById("correo").value.trim();
-      const cajaMensaje = document.getElementById("mensaje-estado");
+    const inputCorreo = document.getElementById("correo");
+    const form = document.getElementById("formEmociones");
+
+    // Limpia el mensaje de error en cuanto el usuario escribe de nuevo
+    inputCorreo.addEventListener("input", function () {
+      inputCorreo.setCustomValidity("");
+    });
+
+    // Personaliza el mensaje del globo flotante del navegador
+    inputCorreo.addEventListener("invalid", function () {
+      const valor = inputCorreo.value.trim();
+
+      if (valor === "") {
+        inputCorreo.setCustomValidity("Por favor, escribe tu correo electrónico.");
+      } else if (!valor.includes("@") || valor.startsWith("@") || valor.endsWith("@")) {
+        inputCorreo.setCustomValidity("El correo electrónico debe incluir el símbolo @ válido.");
+      } else {
+        inputCorreo.setCustomValidity("Ingresa una dirección de correo válida (ej. usuario@dominio.com).");
+      }
+    });
+
+    // Muestra el globo flotante y detiene el envío si el correo no cumple
+    form.addEventListener("submit", function (event) {
+      const correo = inputCorreo.value.trim();
 
       if (!correo.includes("@") || correo.startsWith("@") || correo.endsWith("@")) {
-        cajaMensaje.style.display = "block";
-        cajaMensaje.textContent = "Error: El correo electrónico debe incluir el símbolo @ válido.";
-        document.getElementById("correo").focus();
-        return false;
+        inputCorreo.setCustomValidity("El correo electrónico debe incluir el símbolo @ válido.");
+        inputCorreo.reportValidity();
+        event.preventDefault();
       }
-
-      cajaMensaje.style.display = "none";
-      return true;
-    }
+    });
   </script>
 
 </body>
