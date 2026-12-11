@@ -1,4 +1,5 @@
-<!DOCTYPE html>
+
+  <!DOCTYPE html>
 <html lang="es">
 <head>
   <meta charset="UTF-8">
@@ -6,20 +7,12 @@
   <title>Cuestionario y Registro de Emociones</title>
   <link rel="stylesheet" href="estilos.css">
   <style>
-    /* Posiciona el recuadro flotante relativo al grupo del correo */
-    .grupo-correo {
-      position: relative;
-    }
-
-    /* Diseño idéntico al globo de advertencia del navegador */
+    /* Recuadro flotante idéntico al globo de advertencia del navegador */
     .globo-error {
       display: none;
       align-items: center;
       gap: 10px;
       position: absolute;
-      top: 100%;
-      left: 0;
-      margin-top: 6px;
       background-color: #ffffff;
       color: #222222;
       border: 1px solid #b5b5b5;
@@ -29,6 +22,7 @@
       font-size: 13.5px;
       box-shadow: 0 3px 8px rgba(0, 0, 0, 0.22);
       z-index: 1000;
+      max-width: 320px;
     }
 
     /* Flechita superior del globo */
@@ -61,6 +55,9 @@
     }
   </style>
 </head>
+<body>
+
+  <!-- Barra de navegación superior -->
   <nav>
     <a href="index.html">Inicio</a>
     <a href="introduccion.html">Introducci&oacute;n</a>
@@ -74,6 +71,7 @@
     <a href="opinion.html">Opiniones</a>
   </nav>
 
+  <!-- Contenedor principal -->
   <div class="contenedor">
     <h1>Cuestionario y Registro de Emociones</h1>
     <p class="intro-formulario">Responde las siguientes preguntas sobre cómo experimentas la ira, la euforia, la indiferencia y el asco en tu día a día.</p>
@@ -87,15 +85,9 @@
         <input type="text" id="nombre" name="nombre" placeholder="Escribe tu nombre" required>
       </div>
 
-      <div class="grupo grupo-correo">
+      <div class="grupo">
         <label for="correo">Correo electrónico:</label>
-        <input type="text" id="correo" name="email" placeholder="usuario@dominio.com">
-        
-        <!-- Recuadro flotante visual -->
-        <div id="globoCorreo" class="globo-error">
-          <span class="icono-alerta">!</span>
-          <span id="textoGloboCorreo">Ingresa un correo electrónico válido con @.</span>
-        </div>
+        <input type="text" id="correo" name="email" placeholder="usuario@dominio.com" required>
       </div>
 
       <div class="grupo">
@@ -160,38 +152,112 @@
     </form>
   </div>
 
+  <!-- Globo flotante único para todos los campos del formulario -->
+  <div id="globoGlobal" class="globo-error">
+    <span class="icono-alerta">!</span>
+    <span id="textoGloboGlobal">Completa este campo.</span>
+  </div>
+
   <script>
     const form = document.getElementById("formEmociones");
-    const inputCorreo = document.getElementById("correo");
-    const globoCorreo = document.getElementById("globoCorreo");
-    const textoGlobo = document.getElementById("textoGloboCorreo");
+    const globo = document.getElementById("globoGlobal");
+    const textoGlobo = document.getElementById("textoGloboGlobal");
 
-    // Oculta el globo en cuanto el usuario empieza a corregir el correo
-    inputCorreo.addEventListener("input", function () {
-      globoCorreo.style.display = "none";
-    });
+    function mostrarGlobo(elemento, mensaje) {
+      textoGlobo.textContent = mensaje;
+      globo.style.display = "flex";
+
+      // Calcula la posición exacta debajo del campo con error
+      const rect = elemento.getBoundingClientRect();
+      globo.style.top = (window.scrollY + rect.bottom + 6) + "px";
+      globo.style.left = (window.scrollX + rect.left) + "px";
+
+      elemento.scrollIntoView({ behavior: "smooth", block: "center" });
+      elemento.focus();
+    }
+
+    function ocultarGlobo() {
+      globo.style.display = "none";
+    }
+
+    // Oculta el globo en cuanto el usuario escribe o cambia alguna opción
+    form.addEventListener("input", ocultarGlobo);
+    form.addEventListener("change", ocultarGlobo);
+    window.addEventListener("resize", ocultarGlobo);
 
     form.addEventListener("submit", function (event) {
-      const correo = inputCorreo.value.trim();
-      const formatoValido = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(correo);
-
-      // 1. Primero valida el correo y muestra el recuadro flotante si falla
-      if (!formatoValido) {
+      // 1. Validar Nombre
+      const nombre = document.getElementById("nombre");
+      if (nombre.value.trim() === "") {
         event.preventDefault();
-        textoGlobo.textContent = correo === ""
-          ? "Por favor, escribe tu correo electrónico."
-          : "Ingresa un correo válido (debe incluir @ y un dominio).";
-        globoCorreo.style.display = "flex";
-        inputCorreo.focus();
+        mostrarGlobo(nombre, "Completa este campo.");
         return;
       }
 
-      // 2. Si el correo está bien, verifica que el resto de campos obligatorios estén llenos
-      if (!form.checkValidity()) {
+      // 2. Validar Correo
+      const correo = document.getElementById("correo");
+      const valorCorreo = correo.value.trim();
+      const formatoValido = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(valorCorreo);
+      if (!formatoValido) {
         event.preventDefault();
-        form.reportValidity();
+        mostrarGlobo(
+          correo,
+          valorCorreo === ""
+            ? "Completa este campo."
+            : "Ingresa un correo válido (debe incluir @ y un dominio)."
+        );
+        return;
+      }
+
+      // 3. Validar Edad
+      const edad = document.getElementById("edad");
+      const numEdad = Number(edad.value);
+      if (edad.value.trim() === "") {
+        event.preventDefault();
+        mostrarGlobo(edad, "Completa este campo.");
+        return;
+      }
+      if (numEdad < 10 || numEdad > 99) {
+        event.preventDefault();
+        mostrarGlobo(edad, "La edad debe estar entre 10 y 99 años.");
+        return;
+      }
+
+      // 4. Validar Emoción más frecuente (radio)
+      const frecuenteMarcada = form.querySelector('input[name="emocion_frecuente"]:checked');
+      if (!frecuenteMarcada) {
+        event.preventDefault();
+        const primerRadioFrecuente = form.querySelector('input[name="emocion_frecuente"]');
+        mostrarGlobo(primerRadioFrecuente, "Selecciona una de estas opciones.");
+        return;
+      }
+
+      // 5. Validar Emoción más difícil (radio)
+      const dificilMarcada = form.querySelector('input[name="emocion_dificil"]:checked');
+      if (!dificilMarcada) {
+        event.preventDefault();
+        const primerRadioDificil = form.querySelector('input[name="emocion_dificil"]');
+        mostrarGlobo(primerRadioDificil, "Selecciona una de estas opciones.");
+        return;
+      }
+
+      // 6. Validar Select de indiferencia
+      const selectIndiferencia = document.getElementById("frecuencia_indiferencia");
+      if (selectIndiferencia.value === "") {
+        event.preventDefault();
+        mostrarGlobo(selectIndiferencia, "Selecciona un elemento de la lista.");
+        return;
+      }
+
+      // 7. Validar Textarea de situación reciente
+      const ejemplo = document.getElementById("ejemplo");
+      if (ejemplo.value.trim() === "") {
+        event.preventDefault();
+        mostrarGlobo(ejemplo, "Completa este campo.");
+        return;
       }
     });
   </script>
+
 </body>
 </html>
