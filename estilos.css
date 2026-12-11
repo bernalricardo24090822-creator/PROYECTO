@@ -84,8 +84,9 @@ h2 {
 p {
   font-size: 16.5px;
   color: #334155;
+  text-align: justify;
   border-left: 3px solid #1e3a8a;
-  padding: 8px 0 8px 20px;
+  padding: 8px 20px;
   margin: 20px 0;
   background-color: #eff6ff;
 }
@@ -97,6 +98,7 @@ p {
 }
 
 p[align="right"] {
+  text-align: right;
   border-left: none;
   background-color: transparent;
   padding: 0;
